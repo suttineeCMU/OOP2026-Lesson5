@@ -1,0 +1,83 @@
+name: Task Checklist
+on: [push, workflow_dispatch, repository_dispatch]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: chmod +x scripts/*.sh
+
+      - name: Task 1 private fields
+        id: private
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Task 1 private fields
+          command: ./scripts/run-test.sh PrivateTest src/com/campus/shop/model
+          timeout: 2
+          max-score: 1
+
+      - name: Task 2 setters
+        id: setters
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Task 2 setters
+          command: ./scripts/run-test.sh SetterTest src/com/campus/shop/model
+          timeout: 2
+          max-score: 1
+
+      - name: Task 3 Shop and Date
+        id: shopdate
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Task 3 Shop and Date
+          command: ./scripts/run-test.sh ShopDateTest src/com/campus/shop/model
+          timeout: 2
+          max-score: 1
+
+      - name: Task 4 PriceChecker
+        id: helper
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Task 4 PriceChecker
+          command: ./scripts/run-test.sh HelperTest src/com/campus/shop/model
+          timeout: 2
+          max-score: 1
+
+      - name: Task 5 REVIEW Customer
+        id: review
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Task 5 REVIEW Customer
+          command: ./scripts/run-test.sh ReviewTest src/com/campus/shop/model
+          timeout: 2
+          max-score: 1
+
+      - name: Task 6 Main
+        id: main
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Task 6 Main
+          command: ./scripts/check-main.sh
+          timeout: 2
+          max-score: 1
+
+      - name: Checklist Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          PRIVATE_RESULTS: "${{steps.private.outputs.result}}"
+          SETTERS_RESULTS: "${{steps.setters.outputs.result}}"
+          SHOPDATE_RESULTS: "${{steps.shopdate.outputs.result}}"
+          HELPER_RESULTS: "${{steps.helper.outputs.result}}"
+          REVIEW_RESULTS: "${{steps.review.outputs.result}}"
+          MAIN_RESULTS: "${{steps.main.outputs.result}}"
+        with:
+          runners: private,setters,shopdate,helper,review,main
