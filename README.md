@@ -276,7 +276,7 @@ This task uses **everything from Lessons 1–5**. Create a new file `src/com/cam
 
 | Lesson | What `Customer` must have |
 | --- | --- |
-| 1 Class & object | fields `id`, `name` and `points`; `public String toString()` → `C1 Somchai (120 pts)`; two customers keep separate points |
+| 1 Class & object | fields `id` (int), `name`(String) and `points` (int); `public String toString()` → `C1 Somchai (120 pts)`; two customers keep separate points |
 | 2 Constructors | `Customer(String name, int points)` and `Customer(String name)` that calls `this(name, 0)` |
 | 3 static | a private static counter `totalCustomers`; `public static int getTotalCustomers()`; `public static final int MAX_POINTS = 1000`; `id` comes from the counter (1, 2, 3 …), and the short constructor counts **once** |
 | 4 Packages | in package `com.campus.shop.model`; the class, both constructors and every method `Main` uses are `public` |
